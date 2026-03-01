@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# E-Shop Complete Full-Stack Architecture
 
-## Getting Started
+This is a complete, scalable, and production-ready E-commerce platform built with modern technologies using a **Decoupled Architecture** (Separate Frontend and Backend) orchestrated by **Docker**.
 
-First, run the development server:
+## Architecture & Tech Stack
+- **Frontend Container**: Next.js 15 (App Router), Tailwind CSS, Shadcn UI, Zustand State Management (Port `3000`).
+- **Backend Container**: Node.js, Express.js, TypeScript, handling Prisma ORM & Business Logic (Port `4000`).
+- **Database Container**: PostgreSQL 15 (Port `5432`).
+- **Containerization**: Docker Compose
 
+## Features Included
+- ✅ Complete Monorepo structure with decoupled Frontend/Backend APIs.
+- ✅ Custom JWT Authentication strategy integrating NextAuth with Express.
+- ✅ Modern, Minimalist UI with Dark Mode support natively via Shadcn.
+- ✅ Shopping Cart (persisted in local storage using Zustand)
+- ✅ Product Browsing (Pagination, Categories)
+- ✅ Secured Backend API with JWT Middleware and Prisma Client logic.
+- ✅ Pre-configured `docker-compose.yml` and `Dockerfiles` for easy deployment.
+
+---
+
+## 🚀 Quick Start with Docker (Recommended)
+
+Make sure you have [Docker](https://docs.docker.com/get-docker/) and Docker Compose installed.
+
+### 1. Configure Environment Variables
+Copy `.env.example` to `.env` in the root folder, backend, and frontend folders:
+
+*(Root - Not strictly needed for Docker Compose, but good practice)*
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Build and Start the Application
+Run the following command in the root folder to pull images, build the Next.js and Express servers, and start PostgreSQL:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+docker-compose up --build -d
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Initialize the Database
+Once the containers are running, you need to sync the Prisma models and seed the initial data.
+Open a new terminal and run migrations inside the backend container:
 
-## Learn More
+```bash
+# Push Prisma Schema to Postgres
+docker-compose exec backend npm run prisma:push
 
-To learn more about Next.js, take a look at the following resources:
+# Generate Prisma Client
+docker-compose exec backend npm run prisma:generate
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Seed the Mock Data (Admin, Products, etc.)
+docker-compose exec backend npx tsx prisma/seed.ts
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Default Admin Credentials:**
+- Email: `admin@admin.com`
+- Password: `password123`
 
-## Deploy on Vercel
+### 4. Access the App
+- Frontend: `http://localhost:3000`
+- Backend API: `http://localhost:4000`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🛠 Manual Local Development (Without Docker)
+
+If you prefer to run the servers on your host machine to debug:
+
+### 1. Database
+You must have PostgreSQL running locally or remotely, and update the `DATABASE_URL` in `backend/.env`.
+
+### 2. Backend
+```bash
+cd backend
+npm install
+npx prisma db push
+npx prisma generate
+npx tsx prisma/seed.ts
+npm start
+```
+
+### 3. Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Navigate to `http://localhost:3000` to see your separated, decoupled e-commerce app!

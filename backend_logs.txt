@@ -1,0 +1,155 @@
+﻿
+> backend@1.0.0 start:prod
+> node dist/index.js
+
+docker : /app/node_modules/@prisma/client/runtime/
+client.js:70
+En línea: 1 Carácter: 1
++ docker logs eshop-backend 2>&1 | Out-File 
+-FilePath backend_logs.txt  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/app 
+   /node_modul...me/client.js:70:String) [], Rem  
+  oteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+${n}`}var jl=require("@prisma/client-runtime-utils
+");function Ul(e){return 
+e.length===0?Promise.resolve([]):new 
+Promise((t,r)=>{let n=new Array(e.length),i=null,o
+=!1,s=0,a=()=>{o||(s++,s===e.length&&(o=!0,i?r(i):
+t(n)))},l=u=>{o||(o=!0,r(u))};for(let u=0;u<e.leng
+th;u++)e[u].then(c=>{n[u]=c,a()},c=>{if(!(0,jl.has
+BatchIndex)(c)){l(c);return}c.batchRequestIdx===u?
+l(c):(i||(i=c),a())})})}var 
+Ut=M("prisma:client");typeof globalThis=="object"&
+&(globalThis.NODE_CLIENT=!0);var Rm={requestArgsTo
+MiddlewareArgs:e=>e,middlewareArgsToRequestArgs:e=
+>e},km=Symbol.for("prisma.client.transaction.id"),
+Im={id:0,nextId(){return++this.id}};function 
+Gl(e){class t{_originalClient=this;_runtimeDataMod
+el;_requestHandler;_connectionPromise;_disconnecti
+onPromise;_engineConfig;_accelerateEngineConfig;_c
+lientVersion;_errorFormat;_tracingHelper;_previewF
+eatures;_activeProvider;_globalOmit;_extensions;_e
+ngine;_appliedParent;_createPrismaPromise=pi();con
+structor(n){if(!n)throw new 
+w.PrismaClientInitializationError("`PrismaClient` 
+needs to be constructed with a non-empty, valid 
+`PrismaClientOptions`:\n\n```\nnew 
+PrismaClient({\n  
+...\n})\n```\n\nor\n\n```\nconstructor() {\n  
+super({ ... });\n}\n```\n          ",yi);e=n.__int
+ernal?.configOverride?.(e)??e,ql(n,e);let i=new Hl
+.EventEmitter().on("error",()=>{});this._extension
+s=Ue.empty(),this._previewFeatures=e.previewFeatur
+es,this._clientVersion=e.clientVersion??yi,this._a
+ctiveProvider=e.activeProvider,this._globalOmit=n?
+.omit,this._tracingHelper=Rl();let 
+o;if(n.adapter){o=n.adapter;let s=e.activeProvider
+==="postgresql"||e.activeProvider==="cockroachdb"?
+"postgres":e.activeProvider;if(o.provider!==s)thro
+w new w.PrismaClientInitializationError(`The 
+Driver Adapter \`${o.adapterName}\`, based on 
+\`${o.provider}\`, is not compatible with the 
+provider \`${s}\` specified in the Prisma 
+schema.`,this._clientVersion)}try{let s=n??{},l=(s
+.__internal??{}).debug===!0;if(l&&M.enable("prisma
+:client"),s.errorFormat?this._errorFormat=s.errorF
+ormat:process.env.NODE_ENV==="production"?this._er
+rorFormat="minimal":process.env.NO_COLOR?this._err
+orFormat="colorless":this._errorFormat="colorless"
+,this._runtimeDataModel=e.runtimeDataModel,this._e
+ngineConfig={enableDebugLogs:l,logLevel:s.log&&Il(
+s.log),logQueries:s.log&&!!(typeof s.log=="string"
+?s.log==="query":s.log.find(u=>typeof u=="string"?
+u==="query":u.level==="query")),compilerWasm:e.com
+pilerWasm,clientVersion:e.clientVersion,previewFea
+tures:this._previewFeatures,activeProvider:e.activ
+eProvider,inlineSchema:e.inlineSchema,tracingHelpe
+r:this._tracingHelper,transactionOptions:{maxWait:
+s.transactionOptions?.maxWait??2e3,timeout:s.trans
+actionOptions?.timeout??5e3,isolationLevel:s.trans
+actionOptions?.isolationLevel},logEmitter:i,adapte
+r:o,accelerateUrl:s.accelerateUrl,sqlCommenters:s.
+comments,parameterizationSchema:e.parameterization
+Schema,runtimeDataModel:e.runtimeDataModel},this._
+accelerateEngineConfig=Object.create(this._engineC
+onfig),this._accelerateEngineConfig.accelerateUtil
+s={resolveDatasourceUrl:()=>{if(s.accelerateUrl)re
+turn s.accelerateUrl;throw new w.PrismaClientIniti
+alizationError(`\`accelerateUrl\` is required 
+when using \`@prisma/extension-accelerate\`:
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+   ^
+
+PrismaClientInitializationError: `PrismaClient` 
+needs to be constructed with a non-empty, valid 
+`PrismaClientOptions`:
+
+```
+new PrismaClient({
+  ...
+})
+```
+
+or
+
+```
+constructor() {
+  super({ ... });
+}
+```
+          
+    at new t (/app/node_modules/@prisma/client/run
+time/client.js:70:960)
+    at Object.<anonymous> 
+(/app/dist/routes/auth.js:20:16)
+    at Module._compile 
+(node:internal/modules/cjs/loader:1521:14)
+    at Module._extensions..js 
+(node:internal/modules/cjs/loader:1623:10)
+    at Module.load 
+(node:internal/modules/cjs/loader:1266:32)
+    at Module._load 
+(node:internal/modules/cjs/loader:1091:12)
+    at Module.require 
+(node:internal/modules/cjs/loader:1289:19)
+    at require 
+(node:internal/modules/helpers:182:18)
+    at Object.<anonymous> 
+(/app/dist/index.js:9:32)
+    at Module._compile 
+(node:internal/modules/cjs/loader:1521:14) {
+  clientVersion: '7.4.1',
+  errorCode: undefined,
+  retryable: undefined
+}
+
+Node.js v20.20.0
+npm notice
+npm notice New major version of npm available! 
+10.8.2 -> 11.11.0
+npm notice Changelog: 
+https://github.com/npm/cli/releases/tag/v11.11.0
+npm notice To update run: npm install -g 
+npm@11.11.0
+npm notice
