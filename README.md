@@ -88,3 +88,5 @@ npm run dev
 ```
 
 Navigate to `http://localhost:3000` to see your separated, decoupled e-commerce app!
+
+# eccomercePrueba
